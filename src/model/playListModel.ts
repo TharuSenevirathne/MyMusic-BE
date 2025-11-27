@@ -7,7 +7,7 @@ export interface IPlaylist extends Document {
     coverImage: string
 }
 
-const PlaylistSchema = new mongoose.Schema<IPlaylist>(
+const PlaylistSchema = new Schema<IPlaylist>(
     {
         name: {
             type: String,

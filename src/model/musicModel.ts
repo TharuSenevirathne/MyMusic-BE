@@ -10,7 +10,7 @@ export interface IMusic extends Document {
     uploadedBy: Schema.Types.ObjectId
 }
 
-const MusicSchema = new mongoose.Schema<IMusic>(
+const MusicSchema = new Schema<IMusic>(
     {
         title: {
             type: String,
