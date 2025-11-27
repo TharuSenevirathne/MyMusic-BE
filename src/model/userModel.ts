@@ -1,50 +1,70 @@
-import mongoose, {Document, Schema} from "mongoose";
+import mongoose from "mongoose";
 
-export enum Role{
-    USER = "user",
-    ARTIST = "artist",
-    ADMIN = "admin"
+export const Role = {
+    USER: "user",
+    ARTIST: "artist",
+    ADMIN: "admin",
+};
+
+export interface IUser extends Document {
+    name: string;
+    email: string;
+    password: string;
+    role: string[];
+    resetPasswordToken?: string;
+    resetPasswordExpires?: Date;
+    subscription?: mongoose.Schema.Types.ObjectId;
+    playlists?: mongoose.Schema.Types.ObjectId[];
 }
 
-export enum status{
-    ACTIVE = "ACTIVE",
-    INACTIVE = "INACTIVE",
-    REJECTED = "REJECTED"
-}
+const UserSchema = new mongoose.Schema(
+    {
+        name: {
+            type: String,
+            required: true,
+        },
 
-export interface IUser extends Document{
-    _id: mongoose.Types.ObjectId
-    name: string
-    email: string
-    password: string
-    role: Role[]
-    approval: status
-}
+        email: {
+            type: String,
+            required: true,
+            unique: true,
+        },
 
-const userSchema = new Schema<IUser>({
-    name: {
-        type: String,
-        required: true
-    },
-    email: {
-        type: String,
-        required: true,
-        unique: true
-    },
-    password: {
-        type: String,
-        required: true
-    },
-    role: [{
-        type: String,
-        enum: Role,
-        default: [Role.USER]
-    }],
-    approval: {
-        type: String,    
-        enum: Object.values(status),
-        default: status.INACTIVE
-    }
-})
+        password: {
+            type: String,
+            required: true,
+        },
 
-export const User = mongoose.model<IUser>("User", userSchema)
+        role: {
+            type: [String],
+            enum: Role,
+            default: [Role.USER],
+        },
+
+        resetPasswordToken: {
+            type: String,
+            default: null,
+        },
+
+        resetPasswordExpires: {
+            type: Date,
+            default: null,
+        },
+
+        subscription: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Subscription",
+            default: null,
+        },
+
+        playlists: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "Playlist",
+            },
+        ],
+    },
+    { timestamps: true }
+);
+
+export default mongoose.model<IUser>("User", UserSchema);
