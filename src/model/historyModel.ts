@@ -14,4 +14,4 @@ const HistorySchema: Schema<IHistory> = new Schema({
     { timestamps: true }
 );
 
-export default mongoose.model<IHistory>("History", HistorySchema);
+export const History = mongoose.model<IHistory>("History", HistorySchema);

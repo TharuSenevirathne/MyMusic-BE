@@ -16,4 +16,4 @@ const ArtistProfileSchema: Schema<IArtistProfile> = new Schema({
     { timestamps: true }
 );
 
-export default mongoose.model<IArtistProfile>("ArtistProfile", ArtistProfileSchema);
+export const ArtistProfile = mongoose.model<IArtistProfile>("ArtistProfile", ArtistProfileSchema);

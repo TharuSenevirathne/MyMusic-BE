@@ -50,4 +50,4 @@ const MusicSchema = new Schema<IMusic>(
     { timestamps: true }
 );
 
-export default mongoose.model<IMusic>("Music", MusicSchema);
+export const Music = mongoose.model<IMusic>("Music", MusicSchema);

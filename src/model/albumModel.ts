@@ -18,4 +18,4 @@ const AlbumSchema: Schema<IAlbum> = new Schema({
     { timestamps: true }
 );
 
-export default mongoose.model<IAlbum>("Album", AlbumSchema);
+export const Album = mongoose.model<IAlbum>("Album", AlbumSchema);

@@ -50,4 +50,4 @@ const SubscriptionSchema = new Schema<ISubscription>({
     { timestamps: true }
 );
 
-export default mongoose.model("Subscription", SubscriptionSchema);
+export const Subscription = mongoose.model("Subscription", SubscriptionSchema);

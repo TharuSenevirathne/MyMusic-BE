@@ -12,4 +12,4 @@ const LikeSchema: Schema<ILike> = new Schema({
     { timestamps: true }
 );
 
-export default mongoose.model<ILike>("Like", LikeSchema);
+export const Favourite = mongoose.model<ILike>("Like", LikeSchema);

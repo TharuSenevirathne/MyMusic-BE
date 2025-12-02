@@ -14,4 +14,4 @@ const NotificationSchema: Schema<INotification> = new Schema({
     { timestamps: true }
 );
 
-export default mongoose.model<INotification>("Notification", NotificationSchema);
+export const Notification = mongoose.model<INotification>("Notification", NotificationSchema);

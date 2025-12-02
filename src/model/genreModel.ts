@@ -12,4 +12,4 @@ const GenreSchema: Schema<IGenre> = new Schema({
     { timestamps: true }
 );
 
-export default mongoose.model<IGenre>("Genre", GenreSchema);
+export const Genre = mongoose.model<IGenre>("Genre", GenreSchema);

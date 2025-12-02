@@ -7,6 +7,7 @@ export const Role = {
 };
 
 export interface IUser extends Document {
+    _id: mongoose.Schema.Types.ObjectId;
     name: string;
     email: string;
     password: string;
@@ -67,4 +68,4 @@ const UserSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
-export default mongoose.model<IUser>("User", UserSchema);
+export const User = mongoose.model<IUser>("User", UserSchema);

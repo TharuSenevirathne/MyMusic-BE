@@ -35,4 +35,4 @@ const PlaylistSchema = new Schema<IPlaylist>(
     { timestamps: true }
 );
 
-export default mongoose.model("Playlist", PlaylistSchema);
+export const Playlist = mongoose.model("Playlist", PlaylistSchema);
