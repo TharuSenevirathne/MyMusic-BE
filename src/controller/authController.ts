@@ -1,6 +1,5 @@
 import e, { Request , Response } from "express";
 import { IUser, Role, User  } from "../model/userModel";
-import { Subtype , Subscription } from "../model/subscriptionModel";
 import { signAccessToken, signRefreshToken } from "../util/token";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -47,6 +46,40 @@ export const register = async (req: Request, res: Response) => {
             role : newUser.role
         }
         });
+    } catch (error:any) {
+        console.log(error);
+        res.status(500).json({ message: error?.message });
+    }
+};
+
+export const login = async (req: Request, res: Response) => {
+    try {
+        const { email, password } = req.body;
+
+        const existingUser = await User.findOne({ email });
+
+        if(!existingUser) {
+            return res.status(404).json({ message: "Invalid email or password!!" });
+        }
+
+        const isPasswordValid = await bcrypt.compare(password, existingUser.password);
+
+        if(!isPasswordValid) {
+            return res.status(404).json({ message: "Invalid email or password!!" });
+        }
+
+        const accessToken = signAccessToken(existingUser);
+        const refreshToken = signRefreshToken(existingUser);
+
+        res.status(200).json({
+            messsage: "Login successful!!",
+            data: {
+                _id: existingUser._id,
+                name: existingUser.name,
+                email: existingUser.email,
+                role: existingUser.role,
+            },
+            accessToken, refreshToken });
     } catch (error:any) {
         console.log(error);
         res.status(500).json({ message: error?.message });
