@@ -12,8 +12,8 @@ export interface IUser extends Document {
     email: string;
     password: string;
     role: string[];
-    resetPasswordToken?: string;
-    resetPasswordExpires?: Date;
+    resetPasswordToken?: string | null;
+    resetPasswordExpires?: Date | null;
     subscription?: mongoose.Schema.Types.ObjectId;
     playlists?: mongoose.Schema.Types.ObjectId[];
 }
