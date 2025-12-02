@@ -1,0 +1,54 @@
+import e, { Request , Response } from "express";
+import { IUser, Role, User  } from "../model/userModel";
+import { Subtype , Subscription } from "../model/subscriptionModel";
+import { signAccessToken, signRefreshToken } from "../util/token";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import dotenv from "dotenv";
+import { AuthRequest } from "../middleware/authMiddleware";
+dotenv.config();
+
+const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET as string;
+
+export const register = async (req: Request, res: Response) => {
+    try {
+        const { name, email, password, role } = req.body;
+
+        if(!name || !email || !password || !role) {
+            return res.status(400).json({ message: "All fields are required!!" });
+        }
+
+        if(role !== Role.USER && role !== Role.ARTIST && role !== Role.ADMIN) {
+            return res.status(400).json({ message: "Invalid role!!" });
+        }
+
+        const existingUser = await User.findOne({ email });
+
+        if(existingUser) {
+            return res.status(400).json({ message: "This email is already registered!!" });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const newUser = new User({
+            name,
+            email,
+            password: hashedPassword,
+            role: [Role.USER],
+        });
+
+        await newUser.save();
+
+        res.status(201).json({ message: "User registered successfully!!" ,
+        data : {
+            _id : newUser._id,
+            name : newUser.name,
+            email : newUser.email,
+            role : newUser.role
+        }
+        });
+    } catch (error:any) {
+        console.log(error);
+        res.status(500).json({ message: error?.message });
+    }
+};
