@@ -1,9 +1,9 @@
 import mongoose from "mongoose";
 
-export const Role = {
-    USER: "user",
-    ARTIST: "artist",
-    ADMIN: "admin",
+export enum Role {
+    USER = "user",
+    ARTIST = "artist",
+    ADMIN = "admin",
 };
 
 export interface IUser extends Document {

@@ -3,8 +3,6 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 import authRoutes from "./routes/authRoutes";
-import bcrypt from "bcryptjs";
-import {User} from "./model/userModel";
 dotenv.config();
 
 const SERVER_PORT = process.env.SERVER_PORT;

@@ -1,10 +1,9 @@
-import e, { Request , Response } from "express";
-import { IUser, Role, User  } from "../model/userModel";
+import { Request , Response } from "express";
+import { Role, User  } from "../model/userModel";
 import { signAccessToken, signRefreshToken } from "../util/token";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
-import { AuthRequest } from "../middleware/authMiddleware";
 dotenv.config();
 
 const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET as string;
