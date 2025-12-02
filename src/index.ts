@@ -1,0 +1,38 @@
+import express from "express";
+import mongoose from "mongoose";
+import cors from "cors";
+import dotenv from "dotenv";
+import authRoutes from "./routes/authRoutes";
+import bcrypt from "bcryptjs";
+import {User} from "./model/userModel";
+dotenv.config();
+
+const SERVER_PORT = process.env.SERVER_PORT;
+const MONGO_URL = process.env.MONGO_URL as string;
+
+const app = express();
+
+app.use(express.json());
+app.use(cors({
+    origin: ["http://localhost:5173"],
+    methods: ["GET", "POST", "PUT", "DELETE"]
+}));
+
+app.use("/api/v1/auth", authRoutes);
+
+app.get("/", (req, res) => {
+    res.send("Backend is running!");
+});
+
+mongoose.connect(MONGO_URL).then(() => {
+    console.log("MongoDB is connected!");
+}).catch((err) => {
+    console.log(err);
+    process.exit(1);
+});
+
+app.listen(SERVER_PORT, () => {
+    console.log(`Server is running on port ${SERVER_PORT}`);
+});
+
+export default app;

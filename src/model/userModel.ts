@@ -18,8 +18,7 @@ export interface IUser extends Document {
     playlists?: mongoose.Schema.Types.ObjectId[];
 }
 
-const UserSchema = new mongoose.Schema(
-    {
+const UserSchema = new mongoose.Schema({
         name: {
             type: String,
             required: true,
@@ -69,3 +68,4 @@ const UserSchema = new mongoose.Schema(
 );
 
 export const User = mongoose.model<IUser>("User", UserSchema);
+ 
