@@ -19,7 +19,7 @@ app.use(cors({
 }));
 
 app.use("/api/v1/auth", authRoutes);
-
+ 
 app.get("/", (req, res) => {
     res.send("Backend is running!");
 });

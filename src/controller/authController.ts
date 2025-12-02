@@ -33,7 +33,7 @@ export const register = async (req: Request, res: Response) => {
             name,
             email,
             password: hashedPassword,
-            role: [Role.USER],
+            role: [role],
         });
 
         await newUser.save();
@@ -83,5 +83,29 @@ export const login = async (req: Request, res: Response) => {
     } catch (error:any) {
         console.log(error);
         res.status(500).json({ message: error?.message });
+    }
+};
+
+export const handleRefreshToken = async (req: Request, res: Response) => {
+
+    try{
+        const {token} = req.body;
+
+        if(!token) {
+            return res.status(401).json({ message: "No token provided!!" });
+        }
+
+        const playload = jwt.verify(token, JWT_REFRESH_SECRET);
+        const user = await User.findById(playload.sub);
+
+        if(!user) {
+            return res.status(401).json({ message: "User not found!!" });
+        }
+
+        const accessToken = signAccessToken(user);
+        res.status(200).json({ accessToken });
+    } catch (error:any) {
+        console.log(error);
+        res.status(500).json({ message: error?.message || "Invalid or expired token!!" });  
     }
 };
