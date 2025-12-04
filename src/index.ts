@@ -4,6 +4,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import authRoutes from "./routes/authRoutes";
 import userRoutes from "./routes/userRoutes";
+import musicRoutes from "./routes/musicRoutes";
 dotenv.config();
 
 const SERVER_PORT = process.env.SERVER_PORT;
@@ -19,6 +20,9 @@ app.use(cors({
 
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/user", userRoutes);
+app.use("/api/v1/music", musicRoutes);
+
+
  
 app.get("/", (req, res) => {
     res.send("Backend is running!");
