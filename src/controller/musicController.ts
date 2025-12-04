@@ -43,66 +43,50 @@ export const getAllMusic = async (req: Request, res: Response) => {
 };
 
 
-export const getMusicById = async (req: Request, res: Response) => {
+export const getMusicByTitle = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
-
-    const music = await Music.findById(id).populate("uploadedBy", "name email");
-
+    const music = await Music.findOne({ title: req.params.title });
     if (!music) {
       return res.status(404).json({ message: "Music not found" });
     }
-
     res.status(200).json(music);
-  } catch (error: any) {
-    res.status(500).json({ message: error.message });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
   }
 };
 
 
-export const updateMusic = async (req: AuthRequest, res: Response) => {
+export const updateMusicByTitle = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const updated = await Music.findOneAndUpdate(
+      { title: req.params.title },
+      req.body,
+      { new: true }
+    );
 
-    const music = await Music.findById(id);
-
-    if (!music) {
+    if (!updated) {
       return res.status(404).json({ message: "Music not found" });
     }
 
-    if (music.uploadedBy.toString() !== req.user.sub) {
-      return res.status(403).json({ message: "Unauthorized to update this song" });
-    }
-
-    Object.assign(music, req.body);
-
-    await music.save();
-
-    res.status(200).json({ message: "Music updated successfully", data: music });
-  } catch (error: any) {
-    res.status(500).json({ message: error.message });
+    res.status(200).json(updated);
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
   }
 };
 
 
-export const deleteMusic = async (req: AuthRequest, res: Response) => {
+export const deleteMusicByTitle = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const deleted = await Music.findOneAndDelete({
+      title: req.params.title,
+    });
 
-    const music = await Music.findById(id);
-
-    if (!music) {
+    if (!deleted) {
       return res.status(404).json({ message: "Music not found" });
     }
-
-    if (music.uploadedBy.toString() !== req.user.sub) {
-      return res.status(403).json({ message: "Unauthorized to delete this song" });
-    }
-
-    await music.deleteOne();
 
     res.status(200).json({ message: "Music deleted successfully" });
-  } catch (error: any) {
-    res.status(500).json({ message: error.message });
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
   }
 };

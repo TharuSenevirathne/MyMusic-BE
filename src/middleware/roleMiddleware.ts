@@ -1,11 +1,9 @@
-import { Response,NextFunction } from "express";
+import { Response, NextFunction } from "express";
 import { Role } from "../model/userModel";
 import { AuthRequest } from "../middleware/authMiddleware";
 
 export const requireRole = (allowedRoleList: Role[]) => {
-    
     return (req: AuthRequest, res: Response, next: NextFunction) => {
-
         const roles = req.user?.roles;
 
         if(!roles){
@@ -24,6 +22,5 @@ export const requireRole = (allowedRoleList: Role[]) => {
 
         res.status(403).json({message: 'Unauthorized!', data: null});
         return;
-
     }
-}
+};

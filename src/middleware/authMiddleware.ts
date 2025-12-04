@@ -12,15 +12,20 @@ export interface AuthRequest extends Request {
 export const authenticate = (req: AuthRequest, res: Response, next: NextFunction) => {
     const authHeader = req.headers.authorization;
 
-    if(!authHeader) {
+    if(!authHeader || !authHeader.startsWith("Bearer ")) {
         return res.status(401).json({ message: "No Token Provided!!" });
     }
 
     const token = authHeader.split(" ")[1];
 
     try {
-        const playload = jwt.verify(token, JWT_SECRET);
-        req.user = playload;
+        const decoded: any = jwt.verify(token, JWT_SECRET);
+
+        req.user = {
+            sub: decoded.sub,
+            roles: decoded.roles || decoded.role || [] 
+        };
+
         next();
     } catch (error) {
         console.log(error);

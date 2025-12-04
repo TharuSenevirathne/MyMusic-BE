@@ -1,17 +1,16 @@
 import express from "express";
-import { createMusic, getAllMusic, getMusicById, updateMusic, deleteMusic } from "../controller/musicController";
-import { authenticate as verifyToken } from "../middleware/authMiddleware";
-import { requireRole as requireArtistOrAdmin } from "../middleware/roleMiddleware";
+import { createMusic, getAllMusic, getMusicByTitle, updateMusicByTitle, deleteMusicByTitle} from "../controller/musicController";
+
+import { authenticate } from "../middleware/authMiddleware";
+import { requireRole } from "../middleware/roleMiddleware";
+import { Role } from "../model/userModel";
 
 const router = express.Router();
 
-
 router.get("/", getAllMusic);
-router.get("/id", getMusicById);
+router.get("/:title", getMusicByTitle);
 
-
-router.post("/", verifyToken, requireArtistOrAdmin, createMusic);
-router.put("/id", verifyToken, requireArtistOrAdmin, updateMusic);
-router.delete("/id", verifyToken, requireArtistOrAdmin, deleteMusic);
-
+router.post("/add",authenticate,requireRole([Role.ARTIST]),createMusic);
+router.put("/update/:title",authenticate,requireRole([Role.ARTIST]),updateMusicByTitle);
+router.delete("/delete/:title",authenticate,requireRole([Role.ARTIST]),deleteMusicByTitle);
 export default router;
