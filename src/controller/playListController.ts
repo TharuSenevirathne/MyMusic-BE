@@ -11,7 +11,7 @@ export const createPlaylist = async (req: AuthRequest, res: Response) => {
       name,
       songs: songs || [],
       coverImage: coverImage || null,
-      owner: req.user.id,
+      owner: req.user.sub,
     });
 
     res.status(201).json({
@@ -30,7 +30,7 @@ export const updatePlaylist = async (req: AuthRequest, res: Response) => {
 
     const playlist = await Playlist.findOne({
       _id: playlistId,
-      owner: req.user.id, // Only owner can update
+      owner: req.user.sub, 
     });
 
     if (!playlist) {
@@ -59,7 +59,7 @@ export const deletePlaylist = async (req: AuthRequest, res: Response) => {
 
     const deleted = await Playlist.findOneAndDelete({
       _id: playlistId,
-      owner: req.user.id,
+      owner: req.user.sub,
     });
 
     if (!deleted) {
