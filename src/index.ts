@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 import authRoutes from "./routes/authRoutes";
+import userRoutes from "./routes/userRoutes";
 dotenv.config();
 
 const SERVER_PORT = process.env.SERVER_PORT;
@@ -17,6 +18,7 @@ app.use(cors({
 }));
 
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/user", userRoutes);
  
 app.get("/", (req, res) => {
     res.send("Backend is running!");
