@@ -7,6 +7,7 @@ import userRoutes from "./routes/userRoutes";
 import musicRoutes from "./routes/musicRoutes";
 import playlistRoutes from "./routes/playListRoutes";
 import subscriptionRoute from "./routes/subscriptionRoutes";
+import albumRoute from "./routes/albumRoutes";
 dotenv.config();
 
 const SERVER_PORT = process.env.SERVER_PORT;
@@ -25,7 +26,7 @@ app.use("/api/v1/user", userRoutes);
 app.use("/api/v1/music", musicRoutes);
 app.use("/api/v1/playlist", playlistRoutes);
 app.use("/api/v1/subscription", subscriptionRoute);
-
+app.use("/api/v1/album", albumRoute);
 
 
  
