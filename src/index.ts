@@ -25,6 +25,7 @@ app.use("/api/v1/music", musicRoutes);
 app.use("/api/v1/playlist", playlistRoutes);
 
 
+
  
 app.get("/", (req, res) => {
     res.send("Backend is running!");

@@ -10,7 +10,7 @@ export interface ISubscription extends Document {
     plan: Subtype[];
     price: number;
     startDate: Date;
-    endDate: Date;
+    endDate: Date | null;
     isActive: boolean;
 }
 
@@ -21,11 +21,11 @@ const SubscriptionSchema = new Schema<ISubscription>({
             required: true,
         },
 
-        plan: [{
+        plan: {
             type: [String],
-            enum: Subtype,
+            enum: Object.values(Subtype),
             default: [Subtype.FREE],
-        }],
+        },
 
         price: {
             type: Number,
