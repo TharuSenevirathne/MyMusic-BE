@@ -37,3 +37,30 @@ export const createArtist = async (req: Request, res: Response) => {
         return res.status(500).json({ message: error.message });
     }
 };
+
+export const updateArtist = async (req: Request, res: Response) => {
+    try {
+        const artistName = req.params.artistName;;
+        const { name, bio, profileImage } = req.body;
+
+        const artistProfile = await ArtistProfile.findOneAndUpdate(
+            { artistName },
+            { name, bio, profileImage },
+            { new: true }
+        );
+
+        if (!artistProfile) {
+            return res.status(404).json({ message: "Artist not found" });
+        }
+
+        return res.status(200).json({
+            message: "Artist updated successfully",
+            data: artistProfile,
+        });
+
+    } catch (error: any) {
+        console.log(error);
+        return res.status(500).json({ message: error.message });
+    }
+};
+
