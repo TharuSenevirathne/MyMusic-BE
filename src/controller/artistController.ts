@@ -97,3 +97,30 @@ export const getAllArtists = async (_req: Request, res: Response) => {
         return res.status(500).json({ message: error.message });
     }
 };
+
+export const searchArtist = async (req: Request, res: Response) => {
+    try {
+        const { query } = req.params;
+
+        let artist;
+
+        // Search by MongoId
+        if (query.match(/^[0-9a-fA-F]{24}$/)) {
+            artist = await ArtistProfile.findOne({ artistId: query }).populate("artistId");
+        } 
+        else {
+            // Search by Name 
+            artist = await ArtistProfile.findOne({
+                name: { $regex: new RegExp(query, "i") }
+            }).populate("artistId");
+        }
+
+        if (!artist) return res.status(404).json({ message: "Artist not found" });
+
+        return res.status(200).json({ data: artist });
+
+    } catch (error: any) {
+        console.log(error);
+        return res.status(500).json({ message: error.message });
+    }
+};
