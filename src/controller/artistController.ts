@@ -64,3 +64,21 @@ export const updateArtist = async (req: Request, res: Response) => {
     }
 };
 
+export const deleteArtist = async (req: Request, res: Response) => {
+    try {
+        const artistName = req.params.artistName;
+
+        const deletedProfile = await ArtistProfile.findOneAndDelete({ artistName });
+        await User.findByIdAndDelete(artistName); 
+
+        if (!deletedProfile) {
+            return res.status(404).json({ message: "Artist not found" });
+        }
+
+        return res.status(200).json({ message: "Artist deleted successfully" });
+
+    } catch (error: any) {
+        console.log(error);
+        return res.status(500).json({ message: error.message });
+    }
+};
