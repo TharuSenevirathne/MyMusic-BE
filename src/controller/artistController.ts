@@ -82,3 +82,18 @@ export const deleteArtist = async (req: Request, res: Response) => {
         return res.status(500).json({ message: error.message });
     }
 };
+
+export const getAllArtists = async (_req: Request, res: Response) => {
+    try {
+        const artists = await ArtistProfile.find().populate("artistName");
+
+        return res.status(200).json({
+            message: "All artists fetched",
+            data: artists
+        });
+
+    } catch (error: any) {
+        console.log(error);
+        return res.status(500).json({ message: error.message });
+    }
+};
